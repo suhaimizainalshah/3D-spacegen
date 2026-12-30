@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>/*TITLE*/</title>
+<meta name="claude:search" content="/*SEARCH*/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>/*CSS*/</style></head>
+<body>
+<div id="app">
+ <canvas id="c" aria-label="3D view of the space"></canvas>
+ <nav id="modes" aria-label="View">
+  <button data-m="model" aria-pressed="true">Model</button><button data-m="plan">Plan</button><button data-m="walk">Walk</button><button data-m="tour">Tour</button><button data-m="pano" id="panoBtn">360°</button>
+ </nav>
+ <div id="tools"><button id="time">Evening</button><button id="stuff">Hide belongings</button><button id="edit">Edit scene</button></div>
+ <div id="hint" role="status"></div>
+ <div id="panos" hidden></div>
+ <div id="film" hidden><p id="cap" aria-live="polite"></p><div><button id="play">Play</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Tour position"></div></div>
+ <aside id="panel" hidden aria-live="polite"><button id="close" aria-label="Close">×</button><div id="pbody"></div></aside>
+ <table id="block" aria-label="Drawing title block"><tbody>
+  <tr><th colspan="2" id="bName"></th></tr><tr><td colspan="2" id="bSub"></td></tr>
+  <tr><td>Floor area</td><td id="bArea"></td></tr><tr><td>Scale</td><td><button id="bScale"></button></td></tr>
+  <tr><td colspan="2" class="gen">Generated from a plan and photos by Spacegen</td></tr></tbody></table>
+ <div id="labels"></div>
+</div>
+<script>/*THREE*/</script>
+<script>window.SCENE=/*SCENE*/;window.MEDIA=/*MEDIA*/;</script>
+<script>/*APP*/</script>
+</body></html>

@@ -1,0 +1,458 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://spacegen.local/scene/1.0",
+ "title": "Spacegen scene v1",
+ "type": "object",
+ "required": [
+  "spacegen",
+  "meta",
+  "sources",
+  "rooms",
+  "openings",
+  "objects"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "xz": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 2,
+   "maxItems": 2
+  },
+  "prov": {
+   "type": "object",
+   "required": [
+    "basis",
+    "src"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "basis": {
+     "enum": [
+      "measured",
+      "confirmed",
+      "estimated",
+      "default"
+     ]
+    },
+    "src": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1
+    },
+    "conf": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "colour": {
+   "type": "string",
+   "pattern": "^#[0-9a-fA-F]{6}$"
+  }
+ },
+ "properties": {
+  "spacegen": {
+   "const": "1.0"
+  },
+  "meta": {
+   "type": "object",
+   "required": [
+    "name",
+    "height",
+    "scale"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "subtitle": {
+     "type": "string"
+    },
+    "height": {
+     "type": "number",
+     "minimum": 1.8,
+     "maximum": 6
+    },
+    "scale": {
+     "type": "object",
+     "required": [
+      "basis",
+      "plusMinus",
+      "note"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "basis": {
+       "enum": [
+        "measured",
+        "confirmed",
+        "estimated",
+        "default"
+       ]
+      },
+      "plusMinus": {
+       "type": "number",
+       "minimum": 0
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    "north": {
+     "type": "number"
+    },
+    "privacy": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "address": {
+       "type": "string"
+      },
+      "facesInMedia": {
+       "type": "boolean"
+      }
+     }
+    }
+   }
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "plan",
+       "photo",
+       "pano",
+       "video-frame",
+       "model",
+       "person"
+      ]
+     },
+     "file": {
+      "type": "string"
+     },
+     "room": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "rooms": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "poly",
+     "floor",
+     "prov"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "name": {
+      "type": "string"
+     },
+     "poly": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/xz"
+      },
+      "minItems": 3
+     },
+     "height": {
+      "type": "number"
+     },
+     "floor": {
+      "enum": [
+       "carpet",
+       "tile",
+       "wood",
+       "vinyl",
+       "concrete"
+      ]
+     },
+     "wall": {
+      "enum": [
+       "paint",
+       "tile"
+      ]
+     },
+     "wallColour": {
+      "$ref": "#/$defs/colour"
+     },
+     "floorColour": {
+      "$ref": "#/$defs/colour"
+     },
+     "note": {
+      "type": "string"
+     },
+     "prov": {
+      "$ref": "#/$defs/prov"
+     },
+     "floorTexture": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "openings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "type",
+     "a",
+     "b",
+     "sill",
+     "head",
+     "prov"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "door",
+       "window",
+       "opening",
+       "front-door"
+      ]
+     },
+     "a": {
+      "$ref": "#/$defs/xz"
+     },
+     "b": {
+      "$ref": "#/$defs/xz"
+     },
+     "sill": {
+      "type": "number",
+      "minimum": 0
+     },
+     "head": {
+      "type": "number"
+     },
+     "swing": {
+      "enum": [
+       "left",
+       "right",
+       "none"
+      ]
+     },
+     "note": {
+      "type": "string"
+     },
+     "prov": {
+      "$ref": "#/$defs/prov"
+     }
+    }
+   }
+  },
+  "objects": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "type",
+     "name",
+     "room",
+     "pos",
+     "size",
+     "layer",
+     "prov"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "room": {
+      "type": "string"
+     },
+     "pos": {
+      "$ref": "#/$defs/xz"
+     },
+     "elev": {
+      "type": "number",
+      "minimum": 0
+     },
+     "rot": {
+      "type": "number"
+     },
+     "size": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "colour": {
+      "$ref": "#/$defs/colour"
+     },
+     "colour2": {
+      "$ref": "#/$defs/colour"
+     },
+     "layer": {
+      "enum": [
+       "fixture",
+       "furniture",
+       "belongings"
+      ]
+     },
+     "params": {
+      "type": "object"
+     },
+     "note": {
+      "type": "string"
+     },
+     "prov": {
+      "$ref": "#/$defs/prov"
+     },
+     "texture": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "panos": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "src",
+     "pos"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "src": {
+      "type": "string"
+     },
+     "pos": {
+      "$ref": "#/$defs/xz"
+     },
+     "yaw": {
+      "type": "number"
+     },
+     "room": {
+      "type": "string"
+     },
+     "caption": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "views": {
+   "type": "object"
+  },
+  "tour": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "pos",
+     "look",
+     "caption"
+    ],
+    "properties": {
+     "pos": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "look": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "caption": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "textures": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "src",
+     "file",
+     "size"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "src": {
+      "type": "string",
+      "description": "source id the swatch was cut from"
+     },
+     "file": {
+      "type": "string"
+     },
+     "size": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "real-world metres covered by one tile [w,h], estimated"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

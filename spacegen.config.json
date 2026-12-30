@@ -1,0 +1,6 @@
+{
+ "include360": true,
+ "_include360": "true: pages show 360 photos if a scene has them. false: no 360 photos anywhere, and the 360° button disappears.",
+ "fixture": "examples/demo-one-bed",
+ "_fixture": "The scene that `npm run build` builds. Put your own scenes under private/ so they never reach git, then point this at them."
+}

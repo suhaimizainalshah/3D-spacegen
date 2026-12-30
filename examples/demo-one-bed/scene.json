@@ -1,0 +1,839 @@
+{
+ "spacegen": "1.0",
+ "meta": {
+  "name": "Demo flat",
+  "subtitle": "A fictional one-bedroom flat",
+  "height": 2.5,
+  "scale": {
+   "basis": "confirmed",
+   "plusMinus": 0.05,
+   "note": "Drawn to these sizes for the demo; it is not a real home."
+  }
+ },
+ "sources": [
+  {
+   "id": "demo",
+   "kind": "model",
+   "note": "Fictional flat drawn for the Spacegen demo"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "living",
+   "name": "Living room and kitchen",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     4.6,
+     0
+    ],
+    [
+     4.6,
+     4.8
+    ],
+    [
+     0,
+     4.8
+    ]
+   ],
+   "height": 2.5,
+   "floor": "wood",
+   "wallColour": "#ece8de",
+   "note": "Open plan, with the kitchen along the back wall.",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "floorColour": "#b38b5d"
+  },
+  {
+   "id": "bedroom",
+   "name": "Bedroom",
+   "poly": [
+    [
+     4.7,
+     0
+    ],
+    [
+     7.9,
+     0
+    ],
+    [
+     7.9,
+     3.4
+    ],
+    [
+     4.7,
+     3.4
+    ]
+   ],
+   "height": 2.5,
+   "floor": "carpet",
+   "wallColour": "#e7ece6",
+   "note": "Quiet side, away from the street.",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "floorColour": "#a59a88"
+  },
+  {
+   "id": "hall",
+   "name": "Hall",
+   "poly": [
+    [
+     4.7,
+     3.5
+    ],
+    [
+     7.9,
+     3.5
+    ],
+    [
+     7.9,
+     4.8
+    ],
+    [
+     4.7,
+     4.8
+    ]
+   ],
+   "height": 2.5,
+   "floor": "wood",
+   "wallColour": "#ece8de",
+   "note": "",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "floorColour": "#b38b5d"
+  },
+  {
+   "id": "bathroom",
+   "name": "Bathroom",
+   "poly": [
+    [
+     4.7,
+     4.9
+    ],
+    [
+     6.6,
+     4.9
+    ],
+    [
+     6.6,
+     7.1
+    ],
+    [
+     4.7,
+     7.1
+    ]
+   ],
+   "height": 2.5,
+   "floor": "tile",
+   "wallColour": "#dfe3e0",
+   "note": "",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "floorColour": "#d9d6cf",
+   "wall": "tile"
+  }
+ ],
+ "openings": [
+  {
+   "id": "win-living",
+   "type": "window",
+   "a": [
+    1.0,
+    0
+   ],
+   "b": [
+    3.6,
+    0
+   ],
+   "sill": 0.85,
+   "head": 2.2,
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   }
+  },
+  {
+   "id": "win-bed",
+   "type": "window",
+   "a": [
+    5.4,
+    0
+   ],
+   "b": [
+    7.2,
+    0
+   ],
+   "sill": 0.85,
+   "head": 2.2,
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   }
+  },
+  {
+   "id": "door-bed",
+   "type": "door",
+   "a": [
+    5.0,
+    3.45
+   ],
+   "b": [
+    5.8,
+    3.45
+   ],
+   "sill": 0,
+   "head": 2.03,
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "swing": "left"
+  },
+  {
+   "id": "arch-living",
+   "type": "opening",
+   "a": [
+    4.65,
+    3.7
+   ],
+   "b": [
+    4.65,
+    4.6
+   ],
+   "sill": 0,
+   "head": 2.03,
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   }
+  },
+  {
+   "id": "door-bath",
+   "type": "door",
+   "a": [
+    5.0,
+    4.85
+   ],
+   "b": [
+    5.75,
+    4.85
+   ],
+   "sill": 0,
+   "head": 2.03,
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "swing": "right"
+  },
+  {
+   "id": "front-door",
+   "type": "front-door",
+   "a": [
+    6.8,
+    4.8
+   ],
+   "b": [
+    7.7,
+    4.8
+   ],
+   "sill": 0,
+   "head": 2.03,
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "swing": "left"
+  }
+ ],
+ "objects": [
+  {
+   "id": "sofa",
+   "type": "sofa",
+   "name": "Sofa",
+   "room": "living",
+   "pos": [
+    0.47,
+    3.0
+   ],
+   "size": [
+    2.0,
+    0.85,
+    0.9
+   ],
+   "layer": "furniture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": 90,
+   "colour": "#5f6b73"
+  },
+  {
+   "id": "coffee",
+   "type": "table",
+   "name": "Coffee table",
+   "room": "living",
+   "pos": [
+    1.45,
+    3.0
+   ],
+   "size": [
+    1.0,
+    0.42,
+    0.55
+   ],
+   "layer": "furniture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": 90,
+   "colour": "#b98a52"
+  },
+  {
+   "id": "rug",
+   "type": "rug",
+   "name": "Rug",
+   "room": "living",
+   "pos": [
+    1.6,
+    3.0
+   ],
+   "size": [
+    1.6,
+    0.01,
+    2.3
+   ],
+   "layer": "furniture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": 90,
+   "colour": "#c9b9a0",
+   "colour2": "#8c6e55"
+  },
+  {
+   "id": "tv",
+   "type": "tv",
+   "name": "Television",
+   "room": "living",
+   "pos": [
+    4.57,
+    3.0
+   ],
+   "size": [
+    0.9,
+    0.52,
+    0.05
+   ],
+   "layer": "fixture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": -90,
+   "elev": 1.15
+  },
+  {
+   "id": "armchair",
+   "type": "armchair",
+   "name": "Armchair",
+   "room": "living",
+   "pos": [
+    1.0,
+    0.95
+   ],
+   "size": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "layer": "furniture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": 150,
+   "colour": "#8d9a7c"
+  },
+  {
+   "id": "dining",
+   "type": "table",
+   "name": "Dining table",
+   "room": "living",
+   "pos": [
+    3.3,
+    1.6
+   ],
+   "size": [
+    0.9,
+    0.75,
+    0.9
+   ],
+   "layer": "furniture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "colour": "#c9a46a"
+  },
+  {
+   "id": "chair-1",
+   "type": "chair",
+   "name": "Dining chair",
+   "room": "living",
+   "pos": [
+    3.3,
+    1.0
+   ],
+   "size": [
+    0.45,
+    0.85,
+    0.45
+   ],
+   "layer": "furniture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "colour": "#c9a46a"
+  },
+  {
+   "id": "chair-2",
+   "type": "chair",
+   "name": "Dining chair",
+   "room": "living",
+   "pos": [
+    3.3,
+    2.2
+   ],
+   "size": [
+    0.45,
+    0.85,
+    0.45
+   ],
+   "layer": "furniture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": 180,
+   "colour": "#c9a46a"
+  },
+  {
+   "id": "kitchen",
+   "type": "kitchen",
+   "name": "Kitchen",
+   "room": "living",
+   "pos": [
+    1.45,
+    4.5
+   ],
+   "size": [
+    2.4,
+    0.9,
+    0.6
+   ],
+   "layer": "fixture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": 180,
+   "colour": "#e8e4da",
+   "colour2": "#a7794a"
+  },
+  {
+   "id": "plant",
+   "type": "box",
+   "name": "Plant",
+   "room": "living",
+   "pos": [
+    4.2,
+    0.35
+   ],
+   "size": [
+    0.4,
+    0.9,
+    0.4
+   ],
+   "layer": "belongings",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "colour": "#5f7f4f"
+  },
+  {
+   "id": "curtain-l",
+   "type": "curtain",
+   "name": "Curtain",
+   "room": "living",
+   "pos": [
+    0.75,
+    0.06
+   ],
+   "size": [
+    0.5,
+    2.3,
+    0.08
+   ],
+   "layer": "furniture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "colour": "#d8d2c4"
+  },
+  {
+   "id": "curtain-r",
+   "type": "curtain",
+   "name": "Curtain",
+   "room": "living",
+   "pos": [
+    3.85,
+    0.06
+   ],
+   "size": [
+    0.5,
+    2.3,
+    0.08
+   ],
+   "layer": "furniture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "colour": "#d8d2c4"
+  },
+  {
+   "id": "bed",
+   "type": "bed",
+   "name": "Double bed",
+   "room": "bedroom",
+   "pos": [
+    6.88,
+    1.7
+   ],
+   "size": [
+    1.4,
+    0.45,
+    2.0
+   ],
+   "layer": "furniture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": -90,
+   "colour": "#7a5a3c",
+   "colour2": "#b7c4b0"
+  },
+  {
+   "id": "wardrobe",
+   "type": "wardrobe",
+   "name": "Wardrobe",
+   "room": "bedroom",
+   "pos": [
+    7.0,
+    3.1
+   ],
+   "size": [
+    1.2,
+    2.1,
+    0.6
+   ],
+   "layer": "furniture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": 180,
+   "colour": "#f1efe9"
+  },
+  {
+   "id": "drawers",
+   "type": "drawers",
+   "name": "Chest of drawers",
+   "room": "bedroom",
+   "pos": [
+    4.93,
+    1.2
+   ],
+   "size": [
+    0.8,
+    0.8,
+    0.45
+   ],
+   "layer": "furniture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": 90,
+   "colour": "#c9a46a"
+  },
+  {
+   "id": "picture",
+   "type": "frame",
+   "name": "Picture",
+   "room": "bedroom",
+   "pos": [
+    7.88,
+    1.7
+   ],
+   "size": [
+    0.7,
+    0.5,
+    0.02
+   ],
+   "layer": "belongings",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": -90,
+   "elev": 1.35,
+   "colour": "#b8c2cf"
+  },
+  {
+   "id": "coats",
+   "type": "clothes",
+   "name": "Coats",
+   "room": "hall",
+   "pos": [
+    7.82,
+    4.05
+   ],
+   "size": [
+    0.9,
+    1.25,
+    0.34
+   ],
+   "layer": "belongings",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": -90,
+   "elev": 0.55,
+   "colour": "#4d5a6b"
+  },
+  {
+   "id": "shoes",
+   "type": "rack",
+   "name": "Shoe rack",
+   "room": "hall",
+   "pos": [
+    6.2,
+    4.62
+   ],
+   "size": [
+    0.6,
+    0.5,
+    0.3
+   ],
+   "layer": "belongings",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": 180,
+   "colour": "#e8e4da"
+  },
+  {
+   "id": "bath",
+   "type": "bath",
+   "name": "Bath",
+   "room": "bathroom",
+   "pos": [
+    5.65,
+    6.74
+   ],
+   "size": [
+    1.7,
+    0.55,
+    0.72
+   ],
+   "layer": "fixture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": 180
+  },
+  {
+   "id": "wc",
+   "type": "wc",
+   "name": "Toilet",
+   "room": "bathroom",
+   "pos": [
+    6.29,
+    5.65
+   ],
+   "size": [
+    0.38,
+    0.8,
+    0.6
+   ],
+   "layer": "fixture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": -90
+  },
+  {
+   "id": "basin",
+   "type": "basin",
+   "name": "Basin",
+   "room": "bathroom",
+   "pos": [
+    4.92,
+    5.85
+   ],
+   "size": [
+    0.5,
+    0.85,
+    0.4
+   ],
+   "layer": "fixture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": 90
+  },
+  {
+   "id": "towel",
+   "type": "towelrail",
+   "name": "Towel rail",
+   "room": "bathroom",
+   "pos": [
+    6.57,
+    6.2
+   ],
+   "size": [
+    0.45,
+    0.9,
+    0.05
+   ],
+   "layer": "fixture",
+   "prov": {
+    "basis": "confirmed",
+    "src": [
+     "demo"
+    ],
+    "conf": 1
+   },
+   "rot": -90,
+   "elev": 0.3
+  }
+ ]
+}
