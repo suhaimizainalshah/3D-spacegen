@@ -1,7 +1,7 @@
 // Builds one self-contained HTML viewer from a fixture folder holding scene.json (+ media/).
-import fs from 'fs'; import path from 'path';
+import fs from 'fs'; import path from 'path';import {fileURLToPath} from 'url';
 const cfg0=(()=>{try{return JSON.parse(fs.readFileSync(new URL('../spacegen.config.json',import.meta.url),'utf8'))}catch{return{}}})();
-const dir=(process.argv[2]&&!process.argv[2].startsWith('--'))?process.argv[2]:(cfg0.fixture||'examples/demo-one-bed'), share=process.argv.includes('--shareable'), root=path.dirname(new URL(import.meta.url).pathname)+'/..';
+const dir=(process.argv[2]&&!process.argv[2].startsWith('--'))?process.argv[2]:(cfg0.fixture||'examples/demo-one-bed'), share=process.argv.includes('--shareable'), root=path.dirname(fileURLToPath(import.meta.url))+'/..';
 const S=JSON.parse(fs.readFileSync(`${dir}/scene.json`,'utf8')); const media={};
 const cfgFile=`${root}/spacegen.config.json`,cfg=fs.existsSync(cfgFile)?JSON.parse(fs.readFileSync(cfgFile,'utf8')):{};
 const want360=process.argv.includes('--no-360')?false:process.argv.includes('--with-360')?true:cfg.include360!==false;
