@@ -105,8 +105,8 @@ function skirt(g,s0,s1,inward){if(s1-s0<.03)return;const m=box(g,s1-s0,.1,.015,w
 // openings: windows get glass and a frame; doors get a leaf
 const sky=new THREE.Group();root.add(sky);
 for(const o of S.openings){const dx=o.b[0]-o.a[0],dz=o.b[1]-o.a[1],L=Math.hypot(dx,dz),g=new THREE.Group();g.position.set((o.a[0]+o.b[0])/2,0,(o.a[1]+o.b[1])/2);g.rotation.y=Math.atan2(-dz,dx);root.add(g);
-  if(o.type==='window'){const hh=o.head-o.sill;for(const z of[0])box(g,L,.05,.12,white,0,o.sill-.05,z);box(g,L,.05,.12,white,0,o.head,0);for(const x of[-L/2,L/2,-L/2+L*.72])box(g,.05,hh,.08,white,x,o.sill,0);
-    const gl=new THREE.Mesh(new THREE.PlaneGeometry(L,hh),M({color:'#cfe0ea',transparent:true,opacity:.12,roughness:.05}));gl.position.y=o.sill+hh/2;g.add(gl);
+  if(o.type==='window'){const hh=o.head-o.sill;for(const z of[0])box(g,L,.08,.16,white,0,o.sill-.08,z);box(g,L,.08,.16,white,0,o.head,0);for(const x of[-L/2,-L/6,L/6,L/2])box(g,.07,hh,.12,white,x,o.sill,0);box(g,L,.06,.1,white,0,o.sill+hh*.55,0);
+    const gl=new THREE.Mesh(new THREE.PlaneGeometry(L,hh),M({color:'#cfe0ea',transparent:true,opacity:.3,roughness:.05}));gl.position.y=o.sill+hh/2;g.add(gl);
     const bd=new THREE.Mesh(new THREE.PlaneGeometry(L*4,hh*3),new THREE.MeshBasicMaterial({map:skyTex(),side:THREE.DoubleSide}));bd.position.set(0,o.sill+hh/2,0);bd.userData.window=true;
     const n=V(0,0,1).applyAxisAngle(V(0,1,0),g.rotation.y);const test=[g.position.x+n.x*.2,g.position.z+n.z*.2];bd.position.z=S.rooms.some(r=>inside(test,r.poly))?-3:3;g.add(bd);sky.add(g)}
   else if(o.type!=='opening'){const hinge=o.swing==='right'?L/2:-L/2,leaf=new THREE.Group();leaf.position.x=hinge;g.add(leaf);
