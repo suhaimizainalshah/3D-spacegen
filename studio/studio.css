@@ -53,7 +53,7 @@ kbd{font:500 11px/1 inherit;border:1px solid var(--rule);border-bottom-width:2px
 #zoom{position:absolute;right:14px;bottom:12px;display:flex;border:1px solid var(--rule);background:var(--paper)}
 #zoom button{height:32px;min-width:34px;padding:0 9px;font-size:16px}#zoom button[data-z="fit"]{font-size:13px;border-left:1px solid var(--hair);border-right:1px solid var(--hair)}
 #empty{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.start{pointer-events:auto;background:var(--paper);border:1.5px solid var(--ink);padding:22px 24px 20px;width:min(440px,calc(100% - 32px))}
+.start{pointer-events:auto;background:var(--paper);border:1.5px solid var(--ink);padding:22px 24px 20px;width:min(560px,calc(100% - 32px))}
 .start h1{font-size:24px;line-height:1.15;margin:0 0 6px;letter-spacing:-.015em}.start>p{margin:0 0 16px;color:var(--soft);max-width:44ch}
 .start .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 0;border-top:1px solid var(--hair)}
 .start .opt svg{width:22px;height:22px;flex:none}.start .opt b{display:block;font-weight:500}.start .opt small{color:var(--soft);font-size:12.5px}
@@ -104,3 +104,5 @@ dialog form{text-align:right}dialog form button{border:1px solid var(--ink);padd
  #tip{max-width:calc(100% - 20px);bottom:56px}#scalebar{bottom:62px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.start .primary{border:1.5px solid var(--ink);padding:12px;margin:0 0 4px}.start .primary b{font-size:16px}.start .hint{color:var(--soft);font-size:12.5px;margin:14px 0 0}.start .tpl button{padding:8px 11px}.drag .start{outline:3px dashed var(--ink);outline-offset:6px}

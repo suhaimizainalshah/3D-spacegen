@@ -303,14 +303,17 @@ $('#planFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)re
  img.onerror=()=>tip(`${f.name} could not be opened as an image.`);img.src=URL.createObjectURL(f)};
 // ---------- empty state: a clear first move
 const TEMPLATES=EMB.templates||{};
-function startPanel(){const E=$('#empty');if(E.dataset.on)return;E.dataset.on=1;E.innerHTML=`<div class="start"><h1>Make a 3D model of your space</h1><p>Draw the rooms, add doors and furniture, then walk through it. Everything stays in this browser.</p>
- <button class="opt" data-start="rect"><svg viewBox="0 0 24 24">${ICON.rect}</svg><span><b>Draw a room</b><small>Drag out a rectangle, then add more rooms beside it</small></span></button>
- <button class="opt" data-start="plan"><svg viewBox="0 0 24 24">${ICON.plan}</svg><span><b>Trace a floor plan</b><small>Use a photo or screenshot of a plan as a guide</small></span></button>
- <div class="opt" style="cursor:default"><svg viewBox="0 0 24 24">${ICON.poly}</svg><span><b>Start from an example</b><small>Then change it to match your home</small></span></div>
- <div class="tpl">${Object.entries(TEMPLATES).map(([k,v])=>`<button data-tpl="${k}">${esc(v.label)}</button>`).join('')}</div></div>`;
+function startPanel(){const E=$('#empty');if(E.dataset.on)return;E.dataset.on=1;E.innerHTML=`<div class="start"><h1>Make a 3D model of your space</h1><p>Start with a floor plan, a ready-made layout, or a blank room. Add doors and furniture, then walk through it in 3D. Everything stays in this browser, nothing is uploaded to a server.</p>
+ <button class="opt primary" data-start="plan"><svg viewBox="0 0 24 24">${ICON.plan}</svg><span><b>Upload a floor plan</b><small>Photo, screenshot or scan. You will trace the walls and set the scale with one known measurement.</small></span></button>
+ <div class="opt" style="cursor:default"><svg viewBox="0 0 24 24">${ICON.poly}</svg><span><b>Start from a layout</b><small>Pick the closest shape, then drag walls and furniture to match your home.</small></span></div>
+ <div class="tpl">${Object.entries(TEMPLATES).map(([k,v])=>`<button data-tpl="${k}">${esc(v.label)}</button>`).join('')}</div>
+ <button class="opt" data-start="rect"><svg viewBox="0 0 24 24">${ICON.rect}</svg><span><b>Draw from scratch</b><small>Drag out a rectangle room, then add more rooms beside it.</small></span></button>
+ <p class="hint">Already have a Spacegen scene file? Use <b>Open file</b> at the top right. You can also drag a floor plan image onto this panel.</p></div>`;
+ E.ondragover=e=>{e.preventDefault();E.classList.add('drag')};E.ondragleave=()=>E.classList.remove('drag');
+ E.ondrop=e=>{e.preventDefault();E.classList.remove('drag');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/')){const dt=new DataTransfer();dt.items.add(f);$('#planFile').files=dt.files;$('#planFile').dispatchEvent(new Event('change'))}else tip('Drop a floor plan image, such as a photo or screenshot.')};
  E.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.start==='rect'){setStep('rooms');setTool('rect')}else if(b.dataset.start==='plan')$('#planFile').click();
   else if(b.dataset.tpl){begin();const t=JSON.parse(JSON.stringify(TEMPLATES[b.dataset.tpl].scene));const P=PROV();for(const x of[...t.rooms,...t.openings,...t.objects])x.prov=P;t.sources=[{id:'you',kind:'person',note:'Started from a Spacegen example'}];t.meta.name='My space';delete t.meta.subtitle;
-   t.meta.scale={basis:'confirmed',plusMinus:.05,note:'Drawn in Spacegen Studio. Sizes are as you entered them.'};S=t;$('#name').value=S.meta.name;fit();changed();setStep('rooms');tip('Example loaded. Select any room or object to change it.')}}}
+   t.meta.scale={basis:'confirmed',plusMinus:.05,note:'Drawn in Spacegen Studio. Sizes are as you entered them.'};S=t;$('#name').value=S.meta.name;fit();changed();setStep('rooms');tip('Layout loaded. Select any room or object to change it, then use Doors and windows, Furniture and See it in 3D.')}}}
 // ---------- wiring
 $('#name').addEventListener('input',e=>{S.meta.name=e.target.value;save();dirty3d=true});
 $('#undo').onclick=undo;$('#redo').onclick=redo;$('#helpBtn').onclick=()=>$('#help').showModal();
