@@ -1,6 +1,6 @@
 // Builds site/index.html (Spacegen Studio, one self-contained file) and site/demo.html (the demo flat).
-import fs from 'fs';import path from 'path';import {execFileSync} from 'child_process';
-const root=path.dirname(new URL(import.meta.url).pathname)+'/..',r=f=>fs.readFileSync(`${root}/${f}`,'utf8');
+import fs from 'fs';import path from 'path';import {fileURLToPath} from 'url';import {execFileSync} from 'child_process';
+const root=path.dirname(fileURLToPath(import.meta.url))+'/..',r=f=>fs.readFileSync(`${root}/${f}`,'utf8');
 const P={basis:'confirmed',src:['demo'],conf:1};
 const room=(id,name,poly,floor,extra={})=>({id,name,poly,height:2.5,floor,wallColour:'#ece8de',prov:P,...extra});
 const op=(id,type,a,b,extra={})=>({id,type,a,b,sill:type==='window'?.85:0,head:type==='window'?2.1:2.03,prov:P,...extra});
