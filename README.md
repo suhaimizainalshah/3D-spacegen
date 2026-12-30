@@ -2,7 +2,7 @@
 
 Turn a home into an interactive 3D model you can walk through. Draw it in your browser, or have an AI agent build it from a floor plan and photos.
 
-**Try it:** open `site/index.html` after `npm run studio`, or the hosted Studio once GitHub Pages is on (see below). A fictional example lives at `site/demo.html`.
+**Try it:** open `index.html` in your browser, no install needed. A fictional example lives at `demo.html`. Developers can rebuild both with `npm run studio`.
 
 ## Two ways to make a space
 
