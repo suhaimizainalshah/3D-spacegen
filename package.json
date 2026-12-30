@@ -1,0 +1,19 @@
+{
+ "name": "spacegen",
+ "version": "1.0.0",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "validate": "node tools/validate.mjs examples/demo-one-bed/scene.json",
+  "build": "node tools/build.mjs",
+  "studio": "node tools/build-studio.mjs",
+  "privacy": "python3 tools/check_privacy.py",
+  "test": "npm run validate && npm run build && npm run studio && npm run privacy"
+ },
+ "dependencies": {
+  "three": "0.158.0",
+  "ajv": "8.17.1"
+ },
+ "description": "Turn a home into an interactive 3D model: draw it in the browser, or build it from a floor plan and photos.",
+ "license": "MIT"
+}

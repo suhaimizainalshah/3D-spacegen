@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spacegen Studio: draw your space in 3D</title>
+<meta name="claude:search" content="Spacegen Studio, a free floor plan editor that turns your rooms into an interactive 3D model. Draw rooms or trace a floor plan image, add doors and windows, place furniture, then walk through it in 3D and download it as a single page. Also a room planner, home design tool or dollhouse maker.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>/*STUDIO_CSS*/</style></head>
+<body>
+<header id="top">
+ <a class="mark" href="#" aria-label="Spacegen Studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12h-7v-7h-4v7z"/></svg><span>Spacegen</span></a>
+ <label class="name"><span class="sr">Space name</span><input id="name" value="My space" maxlength="60" spellcheck="false"></label>
+ <span id="saved" role="status"></span>
+ <div class="acts">
+  <button id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+  <button id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+  <button id="openBtn" class="txt">Open file</button>
+  <button id="helpBtn" class="txt" aria-haspopup="dialog">Help</button>
+ </div>
+ <input type="file" id="openFile" accept=".json,.html,application/json,text/html" hidden>
+ <input type="file" id="planFile" accept="image/*" hidden>
+</header>
+<nav id="rail" aria-label="Steps">
+ <ol id="steps">
+  <li><button data-step="rooms"><b>1</b><span>Rooms<small>Draw or trace the walls</small></span></button></li>
+  <li><button data-step="doors"><b>2</b><span>Doors and windows<small>Click on a wall to add one</small></span></button></li>
+  <li><button data-step="furniture"><b>3</b><span>Furniture<small>Place what is in each room</small></span></button></li>
+  <li><button data-step="view"><b>4</b><span>See it in 3D<small>Walk through, then download</small></span></button></li>
+ </ol>
+ <div id="tools" role="toolbar" aria-label="Tools"></div>
+</nav>
+<main id="stage">
+ <svg id="plan" role="application" aria-label="Floor plan. Use the tools to draw rooms and place furniture."></svg>
+ <iframe id="preview" title="3D preview of your space" sandbox="allow-scripts" hidden></iframe>
+ <div id="empty" hidden></div>
+ <p id="tip" aria-live="polite"></p>
+ <div id="scalebar" aria-hidden="true"><i></i><span>1 m</span></div>
+ <div id="zoom"><button data-z="out" aria-label="Zoom out">−</button><button data-z="fit">Fit</button><button data-z="in" aria-label="Zoom in">+</button></div>
+</main>
+<aside id="inspector" aria-label="Details"></aside>
+<dialog id="help">
+ <h2>Help</h2>
+ <p>Everything you make is saved in this browser as you go. Download the scene file to keep it somewhere safe or move it to another device.</p>
+ <table><tbody>
+  <tr><th>Move around the plan</th><td>Drag empty space, scroll or pinch to zoom</td></tr>
+  <tr><th>Draw a rectangle room</th><td><kbd>R</kbd>, then drag</td></tr>
+  <tr><th>Draw any shape</th><td><kbd>P</kbd>, click each corner, click the first corner to finish</td></tr>
+  <tr><th>Add a corner to a wall</th><td>Double-click the wall of a selected room</td></tr>
+  <tr><th>Door, window, gap</th><td><kbd>D</kbd> <kbd>W</kbd> <kbd>G</kbd>, then click a wall</td></tr>
+  <tr><th>Turn furniture</th><td><kbd>Q</kbd> <kbd>E</kbd> by 90°, with <kbd>Shift</kbd> by 15°</td></tr>
+  <tr><th>Push against a wall</th><td><kbd>A</kbd></td></tr>
+  <tr><th>Duplicate, delete</th><td><kbd>Ctrl</kbd>+<kbd>D</kbd>, <kbd>Delete</kbd></td></tr>
+  <tr><th>Undo, redo</th><td><kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td></tr>
+  <tr><th>Snap off</th><td>Hold <kbd>Alt</kbd> while drawing or moving</td></tr>
+ </tbody></table>
+ <form method="dialog"><button>Close</button></form>
+</dialog>
+<script>window.SPACEGEN_EMBED=/*EMBED*/;</script>
+<script>/*STUDIO_JS*/</script>
+</body></html>

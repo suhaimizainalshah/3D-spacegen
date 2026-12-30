@@ -1,0 +1,13 @@
+# Installed and generated files: rebuild with `npm ci`, `npm run build` and `npm run studio`
+node_modules/
+dist/
+site/
+work/
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+
+# Anything personal: 360 photos, your own photos, your own scenes. Git never sees these folders.
+private/
+**/private/
