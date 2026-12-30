@@ -11,8 +11,8 @@
   "test": "npm run validate && npm run build && npm run studio && npm run privacy"
  },
  "dependencies": {
-  "three": "0.158.0",
-  "ajv": "8.17.1"
+  "ajv": "^8.21.0",
+  "three": "0.158.0"
  },
  "description": "Turn a home into an interactive 3D model: draw it in the browser, or build it from a floor plan and photos.",
  "license": "MIT"
